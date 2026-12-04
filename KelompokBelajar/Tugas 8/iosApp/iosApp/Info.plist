@@ -20,5 +20,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<!-- Teks ini tampil di dialog izin iOS, jadi tulis manfaatnya untuk pengguna. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Lokasi membantu mengisi gedung terdekat untuk tempat belajar kelompok.</string>
 </dict>
 </plist>

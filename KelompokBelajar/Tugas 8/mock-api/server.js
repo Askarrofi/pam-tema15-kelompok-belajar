@@ -1,7 +1,7 @@
 /*
  * Mock REST API Kelompok Belajar.
  *
- * Jalankan dari root proyek Tugas 6:
+ * Jalankan dari root proyek Tugas 8:
  *   node mock-api/server.js
  *
  * Endpoint:

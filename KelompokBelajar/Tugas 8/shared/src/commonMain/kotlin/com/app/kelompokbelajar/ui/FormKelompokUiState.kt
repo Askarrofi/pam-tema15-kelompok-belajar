@@ -9,7 +9,10 @@ data class FormKelompokUiState(
     val matakuliah: Matakuliah = Matakuliah(kode = "-", nama = "Belum ditentukan", sks = 0),
     val sedangMengirim: Boolean = false,
     val pesan: String? = null,
-    val terkirim: Boolean = false
+    val terkirim: Boolean = false,
+    val mencariLokasi: Boolean = false,
+    val pesanLokasi: String? = null,
+    val izinLokasiDitolak: Boolean = false
 ) {
     val bisaSimpan: Boolean
         get() = nama.isNotBlank() &&

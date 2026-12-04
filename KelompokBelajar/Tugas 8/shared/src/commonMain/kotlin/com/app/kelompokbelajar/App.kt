@@ -34,6 +34,7 @@ import com.app.kelompokbelajar.nav.RuteForm
 import com.app.kelompokbelajar.nav.RuteProfil
 import com.app.kelompokbelajar.nav.TAB
 import com.app.kelompokbelajar.nav.pindahTab
+import com.app.kelompokbelajar.platform.PenyediaLokasi
 import com.app.kelompokbelajar.ui.DaftarScreen
 import com.app.kelompokbelajar.ui.DaftarViewModel
 import com.app.kelompokbelajar.ui.DetailViewModel
@@ -45,7 +46,10 @@ import com.app.kelompokbelajar.ui.LayarDetail
 import com.app.kelompokbelajar.ui.LayarProfil
 
 @Composable
-fun App(driverFactory: DriverFactory) {
+fun App(
+    driverFactory: DriverFactory,
+    penyediaLokasi: PenyediaLokasi
+) {
     MaterialTheme {
         val client = remember { buatClient() }
         DisposableEffect(client) {
@@ -106,7 +110,9 @@ fun App(driverFactory: DriverFactory) {
                         )
                     }
                     composable<RuteForm> {
-                        val vm = viewModel { FormKelompokViewModel(sumber, db.drafQueries) }
+                        val vm = viewModel {
+                            FormKelompokViewModel(sumber, db.drafQueries, penyediaLokasi)
+                        }
                         FormKelompokScreen(
                             vm = vm,
                             selesai = { nav.popBackStack() }

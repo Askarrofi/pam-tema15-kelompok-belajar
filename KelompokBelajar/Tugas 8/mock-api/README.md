@@ -1,6 +1,6 @@
 # Mock API Kelompok Belajar
 
-Server REST kecil tanpa dependency tambahan untuk menguji networking di Tugas 6.
+Server REST kecil tanpa dependency tambahan untuk menguji networking di Tugas 6 sampai Tugas 8.
 
 ```bash
 node mock-api/server.js

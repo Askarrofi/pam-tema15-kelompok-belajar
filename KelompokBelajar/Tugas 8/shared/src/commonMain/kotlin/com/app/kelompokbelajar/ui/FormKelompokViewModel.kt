@@ -2,12 +2,15 @@ package com.app.kelompokbelajar.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.app.kelompokbelajar.data.DataGedung
 import com.app.kelompokbelajar.data.Sumber
 import com.app.kelompokbelajar.data.pesanUntuk
 import com.app.kelompokbelajar.db.DrafQueries
+import com.app.kelompokbelajar.domain.gedungTerdekat
 import com.app.kelompokbelajar.model.KelompokBelajar
 import com.app.kelompokbelajar.model.Matakuliah
 import com.app.kelompokbelajar.model.Status
+import com.app.kelompokbelajar.platform.PenyediaLokasi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +22,8 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)
 class FormKelompokViewModel(
     private val sumber: Sumber<KelompokBelajar>,
-    private val draf: DrafQueries
+    private val draf: DrafQueries,
+    private val penyediaLokasi: PenyediaLokasi
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormKelompokUiState())
     val uiState = _uiState.asStateFlow()
@@ -61,7 +65,13 @@ class FormKelompokViewModel(
     }
 
     fun ubahLokasi(teks: String) {
-        _uiState.update { it.copy(lokasi = teks) }
+        _uiState.update {
+            it.copy(
+                lokasi = teks,
+                pesanLokasi = null,
+                izinLokasiDitolak = false
+            )
+        }
     }
 
     fun ubahTautan(teks: String) {
@@ -70,6 +80,70 @@ class FormKelompokViewModel(
 
     fun ubahMatakuliah(matakuliah: Matakuliah) {
         _uiState.update { it.copy(matakuliah = matakuliah) }
+    }
+
+    /**
+     * Dipanggil setelah izin lokasi diberikan. Koordinat dipetakan ke gedung
+     * terdekat di commonMain, lalu nama gedung mengisi field Lokasi.
+     */
+    fun cariLokasi() {
+        if (_uiState.value.mencariLokasi) return
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    mencariLokasi = true,
+                    pesanLokasi = null,
+                    izinLokasiDitolak = false
+                )
+            }
+
+            val posisi = try {
+                penyediaLokasi.sekarang()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+
+            val gedung = posisi?.let { gedungTerdekat(it, DataGedung.daftar) }
+            _uiState.update { state ->
+                if (gedung != null) {
+                    state.copy(
+                        lokasi = gedung,
+                        mencariLokasi = false,
+                        pesanLokasi = "Lokasi diisi otomatis: $gedung"
+                    )
+                } else {
+                    state.copy(
+                        mencariLokasi = false,
+                        pesanLokasi = "Lokasi tidak tersedia. Pilih gedung dari daftar atau isi manual."
+                    )
+                }
+            }
+        }
+    }
+
+    /** Dipanggil saat pengguna menolak dialog izin lokasi. */
+    fun tolakIzinLokasi() {
+        _uiState.update {
+            it.copy(
+                mencariLokasi = false,
+                izinLokasiDitolak = true,
+                pesanLokasi = "Izin lokasi ditolak. Pilih gedung dari daftar atau isi lokasi manual."
+            )
+        }
+    }
+
+    /** Jalur cadangan saat lokasi tidak tersedia, misalnya di desktop. */
+    fun pilihGedung(nama: String) {
+        _uiState.update {
+            it.copy(
+                lokasi = nama,
+                pesanLokasi = null,
+                izinLokasiDitolak = false
+            )
+        }
     }
 
     fun kirim() {
