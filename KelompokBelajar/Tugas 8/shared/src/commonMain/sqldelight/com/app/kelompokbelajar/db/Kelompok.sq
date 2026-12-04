@@ -1,0 +1,26 @@
+﻿CREATE TABLE KelompokEntity (
+  id INTEGER NOT NULL PRIMARY KEY,
+  nama TEXT NOT NULL,
+  kodeMatakuliah TEXT NOT NULL,
+  namaMatakuliah TEXT NOT NULL,
+  sks INTEGER NOT NULL,
+  lokasi TEXT NOT NULL,
+  tautanGrup TEXT,
+  status TEXT NOT NULL,
+  pertemuanKe INTEGER,
+  ringkasan TEXT
+);
+
+semua:
+SELECT * FROM KelompokEntity
+ORDER BY id DESC;
+
+byId:
+SELECT * FROM KelompokEntity WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO KelompokEntity
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM KelompokEntity;
