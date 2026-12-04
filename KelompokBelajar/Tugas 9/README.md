@@ -17,4 +17,5 @@ Lokasi: " + LOKASI_BELAJAR.joinToString()
 Jawab hanya dengan JSON sesuai skema.
 
 Contoh: mau bahas query SQL dan relasi tabel malam ini lewat voice chat berarti mataKuliah Basis Data, lokasi Online (Discord), namaSesi Diskusi Query SQL.
+
 Deskripsi pengguna: $deskripsi
