@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "nama": "Pejuang Mobile",
+    "kodeMatakuliah": "IF25-22017",
+    "namaMatakuliah": "Pengembangan Aplikasi Mobile",
+    "sks": 3,
+    "lokasi": "GKU1 201",
+    "tautanGrup": null,
+    "status": "Dibuka"
+  },
+  {
+    "id": 2,
+    "nama": "ASD Santuy",
+    "kodeMatakuliah": "IF25-12003",
+    "namaMatakuliah": "Algoritma dan Struktur Data",
+    "sks": 4,
+    "lokasi": "Perpustakaan GKU2",
+    "tautanGrup": null,
+    "status": "Berjalan",
+    "pertemuanKe": 2
+  },
+  {
+    "id": 3,
+    "nama": "Alpro Pagi",
+    "kodeMatakuliah": "IF25-11001",
+    "namaMatakuliah": "Algoritma dan Pemrograman",
+    "sks": 2,
+    "lokasi": "GKU2 305",
+    "tautanGrup": null,
+    "status": "Selesai",
+    "ringkasan": "Bab 1 sampai 3 selesai"
+  },
+  {
+    "id": 4,
+    "nama": "Basdat Malam",
+    "kodeMatakuliah": "IF25-21012",
+    "namaMatakuliah": "Basis Data",
+    "sks": 3,
+    "lokasi": "Online (Discord)",
+    "tautanGrup": "https://discord.com",
+    "status": "Dibuka"
+  },
+  {
+    "id": 5,
+    "nama": "Matdis Kamis Sore",
+    "kodeMatakuliah": "IF25-12004",
+    "namaMatakuliah": "Matematika Diskrit",
+    "sks": 4,
+    "lokasi": "GKU2 225",
+    "tautanGrup": null,
+    "status": "Berjalan",
+    "pertemuanKe": 5
+  },
+  {
+    "id": 6,
+    "nama": "Jarkom Cisco Squad",
+    "kodeMatakuliah": "IF25-21008",
+    "namaMatakuliah": "Jaringan Komputer",
+    "sks": 3,
+    "lokasi": "Lab IoT Labtek 3",
+    "tautanGrup": null,
+    "status": "Dibuka"
+  },
+  {
+    "id": 7,
+    "nama": "Persiapan UTS PBO",
+    "kodeMatakuliah": "IF25-21009",
+    "namaMatakuliah": "Pemrograman Berorientasi Objek",
+    "sks": 3,
+    "lokasi": "Labkom 2 Labtek 1",
+    "tautanGrup": null,
+    "status": "Selesai",
+    "ringkasan": "Latihan soal UTS selesai"
+  },
+  {
+    "id": 8,
+    "nama": "PAM Kelompok Pagi",
+    "kodeMatakuliah": "IF25-22017",
+    "namaMatakuliah": "Pengembangan Aplikasi Mobile",
+    "sks": 3,
+    "lokasi": "Kantin RK",
+    "tautanGrup": null,
+    "status": "Berjalan",
+    "pertemuanKe": 1
+  },
+  {
+    "id": 9,
+    "nama": "Alpro Bareng",
+    "kodeMatakuliah": "IF25-11001",
+    "namaMatakuliah": "Algoritma dan Pemrograman",
+    "sks": 2,
+    "lokasi": "GKU1 106",
+    "tautanGrup": null,
+    "status": "Dibuka"
+  },
+  {
+    "id": 10,
+    "nama": "Basdat Query Club",
+    "kodeMatakuliah": "IF25-21012",
+    "namaMatakuliah": "Basis Data",
+    "sks": 3,
+    "lokasi": "GK1 208",
+    "tautanGrup": null,
+    "status": "Berjalan",
+    "pertemuanKe": 4
+  }
+]
