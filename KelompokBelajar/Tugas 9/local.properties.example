@@ -1,0 +1,4 @@
+# Salin isi berkas ini ke local.properties bila belum ada.
+# local.properties sudah diabaikan .gitignore; jangan commit kunci asli.
+sdk.dir=C\:\\Users\\nama\\AppData\\Local\\Android\\Sdk
+GEMINI_API_KEY=

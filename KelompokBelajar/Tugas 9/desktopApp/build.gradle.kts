@@ -9,7 +9,7 @@ plugins {
 dependencies {
     implementation(project(":shared"))
 
-    implementation(libs.compose.ui)
+    implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)
 
     implementation(libs.compose.uiToolingPreview)
@@ -17,11 +17,11 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "com.app.tugas9.MainKt"
+        mainClass = "com.app.kelompokbelajar.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.app.tugas9"
+            packageName = "com.app.kelompokbelajar"
             packageVersion = "1.0.0"
         }
     }

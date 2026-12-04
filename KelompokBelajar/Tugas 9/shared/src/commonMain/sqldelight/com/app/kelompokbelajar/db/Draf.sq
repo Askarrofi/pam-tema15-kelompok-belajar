@@ -1,0 +1,19 @@
+﻿CREATE TABLE DrafKelompok (
+  id INTEGER NOT NULL PRIMARY KEY,
+  nama TEXT NOT NULL,
+  lokasi TEXT NOT NULL,
+  tautanGrup TEXT NOT NULL,
+  kodeMatakuliah TEXT NOT NULL,
+  namaMatakuliah TEXT NOT NULL,
+  sks INTEGER NOT NULL
+);
+
+simpanDraf:
+INSERT OR REPLACE INTO DrafKelompok
+VALUES (1, ?, ?, ?, ?, ?, ?);
+
+ambilDraf:
+SELECT * FROM DrafKelompok WHERE id = 1;
+
+hapusDraf:
+DELETE FROM DrafKelompok;
